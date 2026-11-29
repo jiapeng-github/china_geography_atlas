@@ -1,0 +1,23 @@
+ <section id="profileStudy" aria-label="北纬32度地形剖面" hidden>
+   <div class="profile-head">
+     <div class="profile-instruction"><strong>北纬 32°</strong><span>沿着曲线左右滑动</span></div>
+     <div class="profile-reading"><span id="profileLon"></span><strong id="profileElevation"></strong></div>
+   </div>
+   <div class="profile-scale" aria-hidden="true"><span>6,000</span><span>3,000</span><span>0 米</span></div>
+   <div class="profile-plot">
+     <svg class="profile-chart" viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true">
+       <defs>
+         <linearGradient id="profileFill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+           <stop stop-color="#7b9567"/><stop offset="1" stop-color="#dce5bd"/>
+         </linearGradient>
+       </defs>
+       <path class="profile-grid" d="M0 5h960M0 50h960M0 95h960"/>
+       <path id="profileArea" fill="url(#profileFill)"/>
+       <path id="profileLine"/>
+       <line id="profileNeedle" y1="5" y2="95"/>
+       <circle id="profileDot" r="5"/>
+     </svg>
+     <input id="profileRange" type="range" min="0" max="240" value="152" step="1" aria-label="沿剖面自西向东查看海拔">
+   </div>
+   <div class="profile-directions" aria-hidden="true"><span>西 · 90°E</span><span>120°E · 东</span></div>
+ </section>

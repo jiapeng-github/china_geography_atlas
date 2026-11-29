@@ -1,0 +1,19 @@
+<section id="measureStudy" aria-label="测量两个地标间的直线距离" hidden>
+  <svg id="measureLine" aria-hidden="true" focusable="false">
+    <path id="measureOutline"></path>
+    <path id="measureDashes"></path>
+  </svg>
+  <div id="measureMarks" role="group" aria-label="可选择的四个地标"></div>
+  <div class="measure-deck" role="group" aria-label="测距结果与操作">
+    <div class="measure-pair">
+      <p id="measureHint">先点一个地名作起点</p>
+      <strong id="measureRoute">选起点 → 选终点</strong>
+    </div>
+    <div class="measure-result">
+      <span>两点直线距离</span>
+      <output id="measureReadout">— 公里</output>
+    </div>
+    <button type="button" id="measureUndo" disabled>撤销一点</button>
+  </div>
+  <span id="measureAnnouncement" role="status" class="measure-sr"></span>
+</section>

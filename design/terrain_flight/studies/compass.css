@@ -1,0 +1,48 @@
+#north[aria-expanded=true] {border-color:#44765d;box-shadow:0 0 0 2px #fff9e7,0 0 0 4px #557e65}
+.compass-card {
+  position:absolute;z-index:6;right:calc(clamp(14px,2.3vw,34px) + 66px);top:16px;
+  width:min(270px,calc(100% - 100px));max-height:calc(100% - 16px);overflow:auto;
+  display:grid;gap:7px;padding:8px 11px 11px;overscroll-behavior:contain;
+  background:#fffaf0;border:1px solid #a7bda5;border-radius:17px;box-shadow:0 5px 23px #23423435;
+}
+.compass-card header {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.compass-card h2 {margin:0 0 0 2px;color:#235345;font-size:18px;line-height:1.25}
+.compass-card .dismiss {width:44px;height:44px;margin:-7px -5px -7px 0;color:#405d4e}
+.compass-card .dismiss svg {width:16px;height:16px}
+.compass-card-map {position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;
+  border:1px solid #b4c7b4;background:#e7eddf;border-radius:9px}
+.compass-card-map>img,.compass-card-map>svg {position:absolute;inset:0;width:100%;height:100%;display:block}
+.compass-card-map>svg {overflow:hidden}
+.compass-card-area {fill:#ba6b33;fill-opacity:.2;stroke:#9a502d;stroke-width:1.5;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.compass-card-spot {fill:#a54e29;stroke:#fff9e7;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.compass-card-inset {position:absolute;left:4px;bottom:4px;width:23%;padding:2px;
+  border:1px solid #a7bfa9;background:#fff9eb;border-radius:4px}
+.compass-card-inset img {display:block;width:100%;aspect-ratio:19/22;object-fit:fill;border-radius:2px}
+.compass-card-inset span {display:block;font-size:9px;text-align:center;white-space:nowrap;color:#496452}
+#compassInsetSpot {position:absolute;width:7px;height:7px;left:var(--inset-x);top:var(--inset-y);
+  transform:translate(-50%,-50%);border:1px solid #fff9e7;border-radius:50%;background:#a54e29}
+#compassCardNote {margin:0 2px;color:#465f50;font-size:13px;line-height:1.4}
+.compass-card-actions {display:grid;grid-template-columns:1fr 1.2fr;gap:6px}
+.compass-card-actions button {min-height:48px;padding:4px 5px;border:1px solid #aebfa9;border-radius:9px;
+  font-size:14px;font-weight:690;line-height:1.15;background:#edf4e7;white-space:nowrap}
+.compass-card-actions #compassNational {color:#fff9e7;border-color:#224f42;background:#224f42}
+#compassOrigin {
+  position:absolute;left:0;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;min-width:48px;min-height:48px;padding:11px 4px 5px;border:0;
+  background:transparent;white-space:nowrap;color:#773f26;font-size:14px;font-weight:720;
+}
+#compassOrigin i {position:absolute;top:-6.5px;left:calc(50% - 6.5px);width:13px;height:13px;border:2px solid #fff9e7;border-radius:50%;
+  background:#af5930;box-shadow:0 0 0 2px #a54e29a1;}
+#compassOrigin span {padding:3px 8px;border:1px solid #b89b80;border-radius:8px;background:#fffaf0;
+  box-shadow:0 2px 6px #244e4230}
+@media(max-width:640px) {.compass-card {right:69px}}
+@media(max-height:480px) {
+  .compass-card {width:min(246px,calc(100% - 90px));gap:6px}
+  .compass-card-map {width:min(100%,201px);justify-self:center}
+  .compass-card-actions button {min-height:44px}
+}
+@media(max-height:365px) {
+  .compass-card {width:min(220px,calc(100% - 86px))}
+  .compass-card-map {width:min(100%,156px)}
+  .compass-card-inset {width:16%}
+}

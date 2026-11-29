@@ -1,0 +1,20 @@
+ <section id="compassCard" class="compass-card" aria-labelledby="compassCardTitle" hidden>
+   <header><h2 id="compassCardTitle">方向与位置</h2><button id="compassDismiss" class="dismiss" type="button" aria-label="收起方向卡"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+   <div class="compass-card-map" role="img" aria-label="全国小图，橙点显示眼前的位置">
+     <img id="compassMapImage" alt="">
+     <svg viewBox="0 0 1280 720" aria-hidden="true">
+       <polygon id="compassFootprint" class="compass-card-area"/>
+       <circle id="compassLocator" class="compass-card-spot" r="16"/>
+     </svg>
+     <div class="compass-card-inset" aria-hidden="true">
+       <img id="compassInsetImage" alt=""><span>南海诸岛</span>
+       <i id="compassInsetSpot" hidden></i>
+     </div>
+   </div>
+   <p id="compassCardNote" role="status"></p>
+   <div class="compass-card-actions">
+     <button type="button" id="compassAlign">北朝上</button>
+     <button type="button" id="compassNational">看全国位置</button>
+   </div>
+ </section>
+ <button type="button" id="compassOrigin" aria-label="回到刚才的地图视角" hidden><i aria-hidden="true"></i><span>刚才的位置</span></button>

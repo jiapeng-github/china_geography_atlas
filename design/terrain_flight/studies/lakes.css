@@ -1,0 +1,111 @@
+.lake-study {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.5vh, 20px);
+  padding: var(--study-header-height, 76px) clamp(18px, 3.6vw, 54px) max(14px, env(safe-area-inset-bottom));
+  color: #233e34;
+  background: radial-gradient(ellipse at 52% 45%, #fdf9ec 15%, #f0ead7 100%);
+}
+.lake-study-pair {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+}
+.lake-study-figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #aabdad;
+  border-radius: clamp(12px, 1.7vw, 20px);
+  background: #cfdfd6;
+  box-shadow: 0 3px 13px #334e3220;
+}
+.lake-study-figure figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+  padding: 9px clamp(10px, 1.4vw, 19px);
+  border-bottom: 1px solid #aabdad;
+  background: #fffaf0;
+  line-height: 1.25;
+}
+.lake-study-figure figcaption strong {font-size: clamp(17px, 1.85vw, 24px); color: #275140}
+.lake-study-figure figcaption span {font-size: clamp(13px, 1.4vw, 17px); color: #526755}
+.lake-study-map {display: block; width: 100%; height: 100%; fill: none; stroke: none}
+.lake-study-map [hidden] {display: none}
+.lake-outline {
+  fill: #69b9c4;
+  fill-opacity: .33;
+  stroke: #f8f4df;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.lake-stream-halo, .lake-stream, .lake-flow-arrow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lake-stream-halo {stroke: #fff8e8; stroke-width: 6.6px}
+.lake-stream {stroke: #236d82; stroke-width: 3.8px}
+.lake-flow-arrow {stroke: #fff8e8; stroke-width: 2px; filter: drop-shadow(0 1px 1px #24576a)}
+.lake-mark {color: #235a65}
+.lake-mark path, .lake-mark circle, .lake-mark rect {
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+}
+.lake-mark circle, .lake-mark rect {fill: #fffaf0}
+.lake-mark text {
+  fill: currentColor;
+  stroke: none;
+  font-size: 28px;
+  font-weight: 740;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lake-study-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(13px, 2.2vw, 28px);
+  padding: clamp(9px, 1.6vh, 14px) clamp(12px, 1.8vw, 24px);
+  border: 1px solid #c9d0bb;
+  border-radius: clamp(12px, 1.7vw, 18px);
+  background: #fffaf0;
+}
+.lake-study-controls button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 clamp(12px, 1.6vw, 20px);
+  border: 1px solid #a9baa3;
+  border-radius: 9px;
+  background: #edf1e5;
+  color: #214e45;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lake-study-controls button[aria-pressed="true"] {background: #214e45; border-color: #214e45; color: #fffaf0}
+.lake-study-controls button svg {width: 19px; height: 19px}
+.lake-study-controls p {margin: 0; font-size: clamp(14px, 1.45vw, 18px); line-height: 1.35; font-weight: 630}
+.lake-study-controls p.lake-study-caveat {margin-top: 3px; color: #526755; font-size: clamp(12px, 1.22vw, 15px); font-weight: 500}
+@media (max-height: 510px) {
+  .lake-study {padding-top: var(--study-header-height, 62px)}
+}
+@media (max-width: 580px) and (orientation: portrait) {
+  .lake-study-pair {grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr))}
+}

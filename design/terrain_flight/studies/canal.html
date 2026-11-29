@@ -1,0 +1,33 @@
+<section id="canalStudy" class="canal-study" aria-label="从北往南读京杭大运河的五个水系" hidden>
+  <nav class="canal-route" aria-label="由北向南的水系">
+    <span class="canal-direction" aria-hidden="true">北</span>
+    <div id="canalStops"></div>
+    <span class="canal-direction" aria-hidden="true">南</span>
+  </nav>
+  <article id="canalCard" class="canal-card" aria-label="水系图卡">
+    <div class="canal-locator">
+      <svg id="canalMap" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="京杭大运河沿线参照地在全国的位置">
+        <image id="canalTerrain" width="1280" height="720" />
+        <g id="canalMarkers" aria-hidden="true"></g>
+        <g id="canalSignal" aria-hidden="true">
+          <path class="canal-pointer" d="M5 -5 L24 -29"></path>
+          <circle class="canal-halo" r="16"></circle>
+          <circle class="canal-dot" r="9"></circle>
+          <rect class="canal-name-bg" x="22" y="-55" width="136" height="33" rx="9"></rect>
+          <text id="canalMapName" x="32" y="-32"></text>
+        </g>
+      </svg>
+      <span class="canal-map-caption">沿线参照地</span>
+      <figure class="canal-isles"><img id="canalIslesImage" alt="" draggable="false"><figcaption>南海诸岛</figcaption></figure>
+    </div>
+    <div class="canal-text" aria-live="polite" aria-atomic="true">
+      <div class="canal-heading"><h3 id="canalTitle"></h3><span id="canalPlace"></span></div>
+      <p id="canalStory"></p>
+    </div>
+    <div class="canal-flip">
+      <button type="button" id="canalNorth" aria-label="向北翻一个水系"><span aria-hidden="true">‹</span> 向北</button>
+      <span class="canal-hint">左右滑动翻看</span>
+      <button type="button" id="canalSouth" aria-label="向南翻一个水系">向南 <span aria-hidden="true">›</span></button>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,114 @@
+.coast-study {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.5vh, 20px);
+  padding: var(--study-header-height, 76px) clamp(18px, 3.6vw, 54px) max(14px, env(safe-area-inset-bottom));
+  color: #233e34;
+  background: radial-gradient(ellipse at 52% 45%, #fdf9ec 15%, #f0ead7 100%);
+}
+.coast-study-pair {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+}
+.coast-study-figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #aabdad;
+  border-radius: clamp(12px, 1.7vw, 20px);
+  background: #cfdfd6;
+  box-shadow: 0 3px 13px #334e3220;
+}
+.coast-study-figure figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+  padding: 9px clamp(10px, 1.4vw, 19px);
+  border-bottom: 1px solid #aabdad;
+  background: #fffaf0;
+  line-height: 1.2;
+}
+.coast-study-figure figcaption strong { font-size: clamp(17px, 1.85vw, 24px); color: #275140 }
+.coast-study-figure figcaption span { font-size: clamp(13px, 1.45vw, 18px); color: #526755 }
+.coast-study-map { display: block; width: 100%; height: 100%; fill: none; stroke: none }
+.coast-study-shore {
+  fill: none;
+  stroke: #12718b;
+  stroke-width: 2.4;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #fffaf0) drop-shadow(0 0 1px #fffaf0);
+}
+.coast-study-note { color: #235a65 }
+.coast-study-note.is-land { color: #874320 }
+.coast-study-note path, .coast-study-note circle, .coast-study-note rect {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.coast-study-note circle, .coast-study-note rect { fill: #fffaf0 }
+.coast-study-note text {
+  fill: currentColor;
+  stroke: none;
+  font-size: 32px;
+  font-weight: 740;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.coast-study-direction path {
+  fill: none;
+  stroke: #a04e29;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #fffaf0) drop-shadow(0 0 1px #fffaf0);
+}
+.coast-study-controls {
+  display: grid;
+  gap: 7px;
+  padding: clamp(9px, 1.6vh, 14px) clamp(13px, 2vw, 26px);
+  border: 1px solid #c9d0bb;
+  border-radius: clamp(12px, 1.7vw, 18px);
+  background: #fffaf0;
+}
+.coast-study-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px }
+.coast-study-actions small { color: #526755; font-size: clamp(12px, 1.22vw, 16px) }
+.coast-study-switch {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #b7c6ad;
+  border-radius: 14px;
+  background: #ebeee1;
+}
+.coast-study-switch button {
+  min-height: 48px;
+  padding: 0 clamp(13px, 2vw, 26px);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #2b5141;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.coast-study-switch button[aria-pressed="true"] { color: #fff8e7; background: #245347; border-color: #245347 }
+.coast-study-controls p { margin: 0; font-size: clamp(14px, 1.55vw, 20px); line-height: 1.35; font-weight: 630 }
+@media (max-height: 510px) {
+  .coast-study { padding-top: var(--study-header-height, 62px) }
+}
+@media (max-width: 580px) and (orientation: portrait) {
+  .coast-study-pair { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)) }
+}

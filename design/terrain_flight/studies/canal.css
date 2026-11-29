@@ -1,0 +1,159 @@
+.canal-study {
+  --canal-paper: #fffcf1;
+  --canal-line: #bdc9b5;
+  --canal-green: #235e50;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(120px, 23%) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 32px);
+  padding: max(74px, 9dvh) clamp(16px, 3.2vw, 48px) max(14px, 2.5dvh, env(safe-area-inset-bottom));
+  background: linear-gradient(125deg, #f7f3e6, #f2edda);
+  color: #254638;
+}
+.canal-route {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 3px;
+}
+.canal-route::before {
+  content: '';
+  position: absolute;
+  inset: 16px auto 16px 24px;
+  border-left: 2px dashed #93ac98;
+}
+.canal-direction {
+  z-index: 1;
+  width: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 1.65vw, 21px);
+  line-height: 1.45;
+  font-weight: 700;
+  color: #486554;
+  background: #f7f3e6;
+}
+#canalStops {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2px;
+}
+#canalStops button {
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  padding: 0 9px 0 15px;
+  min-height: clamp(48px, 8.5dvh, 76px);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #345446;
+  background: transparent;
+  text-align: left;
+  font-size: clamp(17px, 2.1vw, 29px);
+  font-weight: 700;
+}
+#canalStops button::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1px solid #719080;
+  border-radius: 50%;
+  background: #e6edda;
+}
+#canalStops button[aria-pressed=true] {background: var(--canal-green); color: #fff9e9}
+#canalStops button[aria-pressed=true]::before {background: #f9c779; border-color: #f9c779}
+.canal-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--canal-line);
+  border-radius: clamp(12px, 1.65vw, 25px);
+  background: var(--canal-paper);
+  box-shadow: 0 4px 15px #34543b12;
+  touch-action: pan-y;
+  user-select: none;
+}
+.canal-locator {
+  position: relative;
+  min-height: 0;
+  background: #e6ebdf;
+  border-bottom: 1px solid var(--canal-line);
+}
+#canalMap {display: block; width: 100%; height: 100%; stroke: none; overflow: hidden}
+#canalMarkers circle {fill: #fff5d5; stroke: #436653; stroke-width: 2px}
+.canal-halo {fill: #f9b770; fill-opacity: .48}
+.canal-pointer {fill: none; stroke: #8b451e; stroke-width: 2.5px}
+.canal-dot {fill: #a44d2c; stroke: #fff8de; stroke-width: 3.6px}
+.canal-name-bg {fill: #fffaf0; stroke: #a77351; stroke-width: 1.5px}
+#canalMapName {font-size: 23px; fill: #6c3a25; font-weight: 720}
+.canal-map-caption {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #fff9e7ee;
+  color: #395744;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 620;
+}
+.canal-isles {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  margin: 0;
+  width: clamp(39px, min(7vw, 9.5dvh), 83px);
+  overflow: hidden;
+  background: #f8f8ec;
+  border: 1px solid #aebca5;
+  border-radius: 5px;
+  color: #3d5d4e;
+  text-align: center;
+}
+.canal-isles img {display: block; width: 100%; aspect-ratio: 19/22}
+.canal-isles figcaption {font-size: clamp(8px, 1.05vw, 13px); font-weight: 650; line-height: 1.3}
+.canal-text {padding: clamp(10px, 2dvh, 22px) clamp(12px, 2vw, 29px) 0}
+.canal-heading {display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap}
+#canalTitle {margin: 0; flex: none; font-size: clamp(20px, 2.65vw, 38px); line-height: 1.22; color: #1d4e42}
+#canalPlace {color: #677254; font-size: clamp(14px, 1.6vw, 22px); font-weight: 680}
+#canalStory {margin: .38em 0; color: #3a5548; font-size: clamp(16px, 1.85vw, 26px); line-height: 1.48}
+.canal-flip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px clamp(12px, 2vw, 28px) clamp(8px, 1.6dvh, 18px);
+}
+.canal-flip button {min-height: 48px; padding: 2px 15px; font-size: clamp(15px, 1.55vw, 21px); font-weight: 680; border: 1px solid #b3c3a8; border-radius: 10px; color: #245245; background: #ecf2e2}
+.canal-flip button span {font-size: 1.25em}
+.canal-flip button:disabled {opacity: .42; cursor: default}
+.canal-hint {font-size: clamp(12px, 1.3vw, 17px); color: #586c5a}
+@media (max-height: 490px) {
+  .canal-study {padding: 62px 12px 6px; gap: 8px; grid-template-columns: minmax(110px, 21%) minmax(0, 1fr)}
+  .canal-direction {font-size: 12px; line-height: 1}
+  .canal-route {gap: 0; padding-block: 2px}
+  #canalStops {gap: 0}
+  .canal-text {padding: 5px 12px 0}
+  #canalStory {font-size: 16px; line-height: 1.3; margin: .24em 0}
+  .canal-flip {padding: 0 9px 4px}
+  .canal-map-caption {top: 5px; left: 6px; font-size: 11px; padding: 2px 5px}
+  .canal-isles {bottom: 4px; right: 4px; width: 35px}
+}
+@media (max-height: 355px) {
+  .canal-direction {display: none}
+}

@@ -1,0 +1,45 @@
+#riversStudy {
+  position:absolute;inset:0;pointer-events:none;user-select:none;
+  --river-yangtze:#0e6275;--river-yellow:#834720;--river-paper:#fffaf0;
+}
+.river-caption {
+  position:absolute;display:grid;gap:3px;left:clamp(12px,2.3vw,34px);bottom:calc(clamp(12px,2.3vw,34px) + 61px);
+  max-width:calc(100% - 168px);padding:9px 13px;border:1px solid #b9c4b3;border-radius:12px;
+  background:#fffaf0f5;box-shadow:0 3px 12px #2746381c;
+}
+.river-caption p {margin:0;font-size:clamp(14px,1.65vw,21px);font-weight:700;color:#315548;line-height:1.35}
+.river-caption .river-study-source {font-size:clamp(11px,1.05vw,13px);font-weight:520;color:#536354}
+.river-study-controls {
+  position:absolute;left:clamp(12px,2.3vw,34px);bottom:clamp(12px,2.3vw,34px);display:flex;gap:6px;
+  align-items:center;padding:4px;border:1px solid #bec9b8;border-radius:13px;background:var(--river-paper);
+  box-shadow:0 3px 12px #2746381c;pointer-events:auto;
+}
+.river-study-controls button {
+  appearance:none;min-height:48px;min-width:76px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid transparent;border-radius:9px;background:transparent;color:#35584a;font-size:clamp(15px,1.5vw,18px);
+  font-weight:710;white-space:nowrap;touch-action:manipulation;
+}
+.river-study-controls button[aria-pressed="true"] {background:#255043;color:#fff9e8;border-color:#255043}
+.river-study-controls i {width:20px;height:4px;border-radius:4px;background:var(--river-yangtze)}
+.river-study-controls [data-river-focus="yangtze"][aria-pressed="true"] i {background:#79d6e6}
+.river-study-controls [data-river-focus="yellow"] i {background:repeating-linear-gradient(90deg,var(--river-yellow) 0 5px,transparent 5px 8px)}
+.river-study-controls [data-river-focus="yellow"][aria-pressed="true"] i {background:repeating-linear-gradient(90deg,#ffd18b 0 5px,transparent 5px 8px)}
+.river-map-label {
+  position:absolute;top:0;left:0;white-space:nowrap;padding:2px 9px 3px;color:white;background:var(--river-yangtze);
+  border:1px solid #fff7da;border-radius:9px;box-shadow:0 1px 5px #283e3466;
+  font-size:clamp(13px,1.55vw,19px);font-weight:720;line-height:1.32;
+}
+.river-map-label[data-river-label="yellow"] {background:var(--river-yellow)}
+.river-map-label.muted {opacity:.69}
+.river-map-label::after {content:"";position:absolute;left:50%;height:9px;bottom:-9px;border-left:1px solid currentColor;filter:drop-shadow(0 0 1px #29473a)}
+#stage[data-study="rivers"] #south {left:auto;right:clamp(12px,2.3vw,34px);pointer-events:none}
+@media(max-height:550px) and (orientation:landscape) {
+  .river-caption{padding:6px 10px;bottom:65px}
+  .river-study-controls{bottom:9px;padding:3px}
+  .river-study-controls button{min-height:44px}
+}
+@media(max-width:449px) {
+  .river-caption{max-width:calc(100% - 126px);padding:6px 8px}
+  .river-study-controls button {min-width:59px;min-height:44px;padding:0 8px}
+  .river-study-controls i{width:15px}
+}

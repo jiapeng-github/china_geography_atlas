@@ -1,0 +1,126 @@
+.basin-study {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.5vh, 20px);
+  padding: var(--study-header-height, 76px) clamp(18px, 3.6vw, 54px) max(14px, env(safe-area-inset-bottom));
+  color: #233e34;
+  background: radial-gradient(ellipse at 52% 45%, #fdf9ec 15%, #f0ead7 100%);
+}
+.basin-study-pair {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+  align-items: center;
+}
+.basin-study-figure {
+  position: relative;
+  display: grid;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  max-height: min(100%, 39vw);
+  overflow: hidden;
+  border-radius: clamp(12px, 1.7vw, 20px);
+  border: 1px solid #bac4aa;
+  background: #e2e9d8;
+  box-shadow: 0 3px 13px #334e3220;
+}
+.basin-study-figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  fill: none;
+  stroke: none;
+}
+.basin-study-figure figcaption {
+  position: absolute;
+  top: clamp(8px, 1vw, 16px);
+  left: clamp(8px, 1vw, 16px);
+  padding: 5px .65em;
+  border: 1px solid #8c9e86;
+  border-radius: 8px;
+  background: #fffcf3f4;
+  color: #274b3d;
+  font-size: clamp(14px, 1.7vw, 24px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+.basin-study-marks { color: #276855 }
+.basin-study[data-look="ridges"] .basin-study-marks { color: #97502e }
+.basin-study-marks path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.basin-study-marks path:first-child { stroke: #fff9eb; stroke-width: 7 }
+.basin-study-marks circle, .basin-study-marks rect {
+  fill: #fff9eb;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.basin-study-marks circle:nth-of-type(2) { fill: currentColor; stroke: none }
+.basin-study-marks text {
+  fill: #223f35;
+  stroke: none;
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 730;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.basin-study-controls {
+  display: grid;
+  gap: 7px;
+  justify-items: stretch;
+  padding: clamp(9px, 1.6vh, 14px) clamp(13px, 2vw, 26px);
+  border: 1px solid #c9d0bb;
+  border-radius: clamp(12px, 1.7vw, 18px);
+  background: #fffaf0;
+}
+.basin-study-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px }
+.basin-study-actions small { font-size: clamp(12px, 1.22vw, 16px); color: #556858 }
+.basin-study-switch {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #b7c6ad;
+  border-radius: 14px;
+  background: #ebeee1;
+}
+.basin-study-switch button {
+  min-height: 48px;
+  padding: 0 clamp(13px, 2vw, 26px);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #2b5141;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.basin-study-switch button[aria-pressed="true"] {
+  color: #fff8e7;
+  background: #245347;
+  border-color: #245347;
+}
+.basin-study-controls p {
+  margin: 0;
+  font-size: clamp(14px, 1.55vw, 20px);
+  line-height: 1.35;
+  font-weight: 630;
+}
+@media (max-height: 510px) {
+  .basin-study { padding-top: var(--study-header-height, 62px) }
+}
+@media (max-width: 580px) and (orientation: portrait) {
+  .basin-study-pair { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)) }
+  .basin-study-figure { max-height: min(100%, 73vw) }
+}
