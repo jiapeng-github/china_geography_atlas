@@ -8,6 +8,38 @@ const { chromium } = require('playwright');
 
 const atlas = pathToFileURL(resolve(__dirname, '../design/terrain_flight/bundle/index.html')).href;
 
+test('atlas home opens a specific map or place and preserves the map back action', async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', offline: true,
+    });
+    for (const destination of ['plateau', 'rivers', 'unknown']) {
+      await page.goto(atlas + '?embedded=1&place=' + destination);
+      await page.waitForSelector('#stage[data-state=ready]');
+      const home = page.getByRole('link', { name: '返回百科首页' });
+      if (destination === 'plateau') {
+        assert.equal(await page.locator('#placeName').innerText(), '青藏高原');
+        assert.equal(await page.evaluate(() => window.terrainFlightBack()), true);
+        await page.locator('#returnView').waitFor({ state: 'hidden' });
+      } else if (destination === 'rivers') {
+        assert.equal(await page.locator('#stage').getAttribute('data-study'), 'rivers');
+        assert.equal(await page.locator('#exitStudy').isVisible(), true);
+        assert.equal(await page.evaluate(() => window.terrainFlightBack()), true);
+        assert.equal(await page.locator('#stage').getAttribute('data-study'), null);
+      }
+      assert.equal(await home.isVisible(), true);
+      assert.equal(await home.getAttribute('href'), 'familyatlas://home');
+      assert.equal(await page.evaluate(() => window.terrainFlightBack()), false);
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 test('a child can compare the Sichuan Basin with the gorges, then resume exploring', async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH,

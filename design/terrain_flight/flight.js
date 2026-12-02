@@ -2,6 +2,11 @@
 (() => {
   const $ = id => document.getElementById(id);
   const root = $('stage'), canvas = $('terrain');
+  const entry = new URLSearchParams(location.search);
+  const embedded = entry.get('embedded')==='1';
+  document.documentElement.classList.toggle('android-atlas',embedded && /Android/i.test(navigator.userAgent));
+  $('atlasHome').hidden=!embedded;
+  $('terrainMark').hidden=embedded;
   const V = THREE.Vector3, rad = Math.PI/180;
   // 100 km per model unit. Lambert conformal conic keeps all map coordinates on one plane.
   const earthRadius = 63.71, heightScale = 16/100000;
@@ -1162,6 +1167,12 @@
     for(const p of places) pins.push(mapPin(p));
     controls();wireGestures();ready=true;resize();Object.assign(pose,nationalView());draw(performance.now());
     $('loading').hidden=true;root.dataset.state='ready';
+    const destination=entry.get('place');
+    if(destination) {
+      const place=places.find(p=>p.id===destination);
+      if(place) readPlace(place,true);
+      else if(Object.hasOwn(studies,destination)) studies[destination].open();
+    }
     new ResizeObserver(resize).observe(root);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden) request()});
     canvas.addEventListener('webglcontextlost',e=>{

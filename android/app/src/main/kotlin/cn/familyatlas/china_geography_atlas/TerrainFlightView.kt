@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -16,7 +17,7 @@ import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 
 @SuppressLint("SetJavaScriptEnabled")
-class TerrainFlightView(context: Context, id: Int, messenger: BinaryMessenger) : PlatformView {
+class TerrainFlightView(context: Context, id: Int, messenger: BinaryMessenger, params: Map<*, *>?) : PlatformView {
     companion object {
         const val type = "familyatlas/terrain-flight"
         private const val mapUrl = "file:///android_asset/index.html"
@@ -29,13 +30,18 @@ class TerrainFlightView(context: Context, id: Int, messenger: BinaryMessenger) :
     class Factory(private val messenger: BinaryMessenger) :
         PlatformViewFactory(StandardMessageCodec.INSTANCE) {
         override fun create(context: Context, viewId: Int, args: Any?): PlatformView =
-            TerrainFlightView(context, viewId, messenger)
+            TerrainFlightView(context, viewId, messenger, args as? Map<*, *>)
     }
 
     private val browser = WebView(context)
     private val channel = MethodChannel(messenger, "$type/$id")
 
     init {
+        val embedded = params?.get("embedded") == true
+        val entryUrl = Uri.parse(mapUrl).buildUpon().apply {
+            if (embedded) appendQueryParameter("embedded", "1")
+            (params?.get("place") as? String)?.let { appendQueryParameter("place", it) }
+        }.build().toString()
         browser.setBackgroundColor(Color.rgb(205, 229, 226))
         browser.isHorizontalScrollBarEnabled = false
         browser.isVerticalScrollBarEnabled = false
@@ -51,7 +57,11 @@ class TerrainFlightView(context: Context, id: Int, messenger: BinaryMessenger) :
         browser.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
-                if (uri.toString() == mapUrl) return false
+                if (uri.toString() == entryUrl) return false
+                if (embedded && request.isForMainFrame && request.hasGesture() && uri.toString() == "familyatlas://home") {
+                    channel.invokeMethod("home", null)
+                    return true
+                }
                 if (request.isForMainFrame && request.hasGesture() &&
                     uri.scheme == "https" && uri.host in sourceHosts) {
                     try {
@@ -72,7 +82,7 @@ class TerrainFlightView(context: Context, id: Int, messenger: BinaryMessenger) :
                 result.notImplemented()
             }
         }
-        browser.loadUrl(mapUrl)
+        browser.loadUrl(entryUrl)
     }
 
     override fun getView(): View = browser

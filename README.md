@@ -1,17 +1,28 @@
-# china_geography_atlas
+# 中国地理大百科
 
-面向小学生的中国地理大百科，优先适配安卓平板。
+一款适合小学生自己查阅的离线地理图册，首要设备为横屏 Android 平板。
 
-## Getting Started
+## 功能模块设计
 
-This project is a starting point for a Flutter application.
+| 模块 | 孩子在这里做什么 | 入口与返回 |
+| --- | --- | --- |
+| 探索首页 | 在全国立体地形、行政区划、河流山脉三种视图间切换。放大、拖动地图，点地名继续了解 | 应用启动即进入，指南针恢复全国视野 |
+| 中国山河 | 进入已有的立体山河地图，自由飞行、读地貌卡、使用地图工具和专题 | 左侧第一张卡进入全国视角，地图标注和专题直达对应内容。系统返回先收起模块内详情，再回首页 |
+| 中国地图 | 看全国省级行政区，在地图或列表中选地区。首批详细数据覆盖江苏及其城市，并可进一步查看南京各区 | 左侧第二张卡进入；首页行政区图层和搜索可以直达地区 |
+| 地理专题 | 从长江、青藏高原和地貌观察等主题进入已有地图内容 | 顶栏「地理专题」、首页「发现更多」及「查看全部」共用同一目录 |
+| 查询与收藏 | 按山川、省份或城市的中文名称查找。可在查询或目录中收藏条目，从顶栏书签重新打开 | 选择结果直达对应模块，关闭面板回到首页 |
+| 我的足迹 | 查看从首页打开过的模块和地点；「继续探索」重开最近一次访问的内容 | 足迹和收藏仅保存在本机。首次使用显示明确的起步入口 |
 
-A few resources to get you started if this is your first Flutter project:
+## 首页与交互
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+按提供的横屏效果图排列顶栏、左侧导读和模块卡、右侧全国地图、底部三张发现卡。窄屏按阅读顺序排列。图标、按钮、搜索和地名使用独立控件；地图缩放时地名随图移动。右下推荐沿用暖黄色地貌插画，内容为自由阅读的地貌观察。搜索和专题提供直接打开、收藏两种操作。足迹按最近打开排序，同一条目只占一行。
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+《中国山河》保留原有本地地形数据和交互；《中国地图》使用项目内的行政区边界数据。后续可按同一结构扩展省市资料。首页的地形插画用于引导浏览，进入模块后查看具体地理信息。
+
+## 运行
+
+在工程目录执行 `flutter run`，默认入口为 `lib/main.dart`。在连接的 Android 平板或模拟器上可体验完整的《中国山河》原生 WebView。Flutter 测试使用 `flutter test`。
+
+## 本版地图范围
+
+《中国地图》收录全国 34 个省级行政区、江苏 13 个设区市和南京 11 个市辖区。首页在同幅地形上叠加河流主线；其余省份可点选查看名称、行政区类型及在全国的位置。首页上的「继续探索」恢复最近打开的条目，首次使用从长江流域开始。

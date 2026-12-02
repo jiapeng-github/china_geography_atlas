@@ -1,119 +1,109 @@
+import 'package:china_geography_atlas/atlas_library.dart';
 import 'package:china_geography_atlas/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() {
-  testWidgets(
-    'One-hand zoom and map facts keep the current page and viewport',
-    (t) async {
-      t.view.devicePixelRatio = 1;
-      t.view.physicalSize = const Size(1280, 800);
-      addTearDown(t.view.reset);
-      await t.pumpWidget(const ChinaGeographyAtlas());
-      await t.pumpAndSettle();
-      await t.tap(find.byTooltip('放大地图'));
-      await t.pumpAndSettle();
-      final controller = t
-          .widget<InteractiveViewer>(find.byType(InteractiveViewer))
-          .transformationController!;
-      expect(controller.value.getMaxScaleOnAxis(), 1.5);
-      await t.tap(find.text('长江 ⊕'));
-      await t.pumpAndSettle();
-      expect(find.text('继续看图'), findsOneWidget);
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(find.text('大河从哪里来？'), findsOneWidget);
-      expect(controller.value.getMaxScaleOnAxis(), 1.5);
-      await t.tap(find.text('看全图'));
-      await t.pumpAndSettle();
-      expect(controller.value.getMaxScaleOnAxis(), 1);
-    },
-  );
-  testWidgets('All landmark entries, map labels, and directory return paths', (
-    t,
-  ) async {
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(1280, 800);
-    addTearDown(t.view.reset);
-    await t.pumpWidget(const ChinaGeographyAtlas());
-    Future<void> hit(Key key) async {
-      final f = find.byKey(key);
-      if (key.toString().contains('card-')) {
-        await t.ensureVisible(f);
-      }
-      await t.tap(f);
-      await t.pumpAndSettle();
-    }
+Future<void> home(WidgetTester t, [Size size = const Size(1280, 800)]) async {
+  t.view.devicePixelRatio = 1;
+  t.view.physicalSize = size;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(const ChinaGeographyAtlas());
+  await t.pumpAndSettle();
+}
 
-    for (final id in ['jiangsu', 'nanjing', 'oldtown']) {
-      await hit(ValueKey('pin-$id'));
-    }
-    for (final id in ['lake', 'temple', 'gate']) {
-      await hit(ValueKey('card-$id'));
-      expect(find.text('回到老城地图'), findsOneWidget);
-      await hit(const ValueKey('primary'));
-    }
-    await t.tap(find.text('目录'));
+void main() {
+  testWidgets('Home layers, zoom and reset share one map viewport', (t) async {
+    await home(t);
+    await t.tap(find.byTooltip('放大地图'));
+    await t.pump();
+    final map = t
+        .widget<InteractiveViewer>(find.byKey(const ValueKey('home-map')))
+        .transformationController!;
+    expect(map.value.getMaxScaleOnAxis(), greaterThan(1));
+    await t.tap(find.text('行政区划'));
     await t.pumpAndSettle();
-    await hit(const ValueKey('toc-gate'));
-    for (final expected in ['老城里的三个地方', '湖边有什么？', '小船从哪里过？', '大河从哪里来？']) {
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(find.text(expected), findsOneWidget);
-    }
-    for (var i = 0; i < 3; i++) {
-      await hit(const ValueKey('primary'));
-    }
-    await hit(const ValueKey('pin-lake'));
-    expect(find.text('湖里怎么有小岛？'), findsOneWidget);
+    expect(map.value.getMaxScaleOnAxis(), 1);
+    expect(find.text('点击省份，查看行政区划'), findsOneWidget);
+    await t.tap(find.text('河流山脉'));
+    await t.pumpAndSettle();
+    expect(find.text('喜马拉雅山脉'), findsOneWidget);
+    await t.tap(find.byTooltip('放大地图'));
+    await t.tap(find.byTooltip('恢复全国视野'));
+    expect(map.value.getMaxScaleOnAxis(), 1);
     expect(t.takeException(), isNull);
   });
 
-  testWidgets(
-    'Map view survives return and compact reading works at large type',
-    (t) async {
-      t.view.devicePixelRatio = 1;
-      t.view.physicalSize = const Size(1280, 800);
-      addTearDown(t.view.reset);
-      await t.pumpWidget(const ChinaGeographyAtlas());
-      final viewer = t.widget<InteractiveViewer>(
-        find.byType(InteractiveViewer),
+  testWidgets('Search opens Nanjing, bookmarks and footprints reopen it', (
+    t,
+  ) async {
+    await home(t);
+    await t.tap(find.text('搜索山川、河流或城市'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), '南京');
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('收藏南京市'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('南京市'));
+    await t.pumpAndSettle();
+    expect(find.text('南京有哪些区？'), findsOneWidget);
+    await t.tap(find.byTooltip('返回探索首页'));
+    await t.pumpAndSettle();
+    expect(find.text('继续探索'), findsOneWidget);
+    for (final label in ['我的收藏', '我的足迹']) {
+      await t.tap(label == '我的收藏' ? find.byTooltip(label) : find.text(label));
+      await t.pumpAndSettle();
+      expect(
+        find.descendant(of: find.byType(Dialog), matching: find.text('南京市')),
+        findsOneWidget,
       );
-      final ctrl = viewer.transformationController!;
-      ctrl.value = Matrix4.diagonal3Values(1.7, 1.7, 1.0);
-      await t.pump();
-      expect(find.text('看全图'), findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('primary')));
+      await t.tap(find.byTooltip('关闭'));
       await t.pumpAndSettle();
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(ctrl.value.getMaxScaleOnAxis(), closeTo(1.7, .01));
-      await t.tap(find.text('看全图'));
-      await t.pumpAndSettle();
-      expect(ctrl.value.getMaxScaleOnAxis(), 1);
-      t.view.physicalSize = const Size(430, 740);
-      t.platformDispatcher.textScaleFactorTestValue = 1.5;
-      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-      await t.pumpAndSettle();
-      await t.tap(find.text('目录'));
-      await t.pumpAndSettle();
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(find.text('浏览目录'), findsNothing);
-      for (var i = 0; i < 3; i++) {
-        await t.tap(find.byKey(const ValueKey('primary')));
-        await t.pumpAndSettle();
-      }
-      final gate = find.byKey(const ValueKey('card-gate'));
-      await t.scrollUntilVisible(
-        gate,
-        120,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await t.tap(gate);
-      await t.pumpAndSettle();
-      expect(find.text('门里怎么还有门？'), findsOneWidget);
-      expect(t.takeException(), isNull);
+    }
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Compact home retains navigation and readable discovery cards', (
+    t,
+  ) async {
+    await home(t, const Size(415, 750));
+    await t.ensureVisible(find.text('走进青藏高原'));
+    expect(find.text('走进青藏高原'), findsOneWidget);
+    await t.tap(find.byTooltip('更多栏目'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('地理专题'));
+    await t.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  test(
+    'Journal restores ordered entries and filters stale module ids',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('familyatlas/library');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var state = <String, dynamic>{
+        'recent': ['obsolete', regions.key],
+        'saved': [plateau.key],
+      };
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'read') return state;
+        state = Map<String, dynamic>.from(call.arguments as Map);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final j = AtlasJournal();
+      await j.restore();
+      expect(j.recent.single, regions);
+      await j.record(plateau);
+      await j.record(plateau);
+      await j.toggle(plateau);
+      final restored = AtlasJournal();
+      await restored.restore();
+      expect(restored.recent, [plateau, regions]);
+      expect(restored.saved, isEmpty);
     },
   );
 }

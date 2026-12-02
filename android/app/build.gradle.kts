@@ -36,9 +36,7 @@ android {
         versionName = flutter.versionName
     }
 
-    if (terrainPreview) {
-        sourceSets["main"].assets.srcDir(rootProject.file("../design/terrain_flight/bundle"))
-    }
+    sourceSets["main"].assets.srcDir(rootProject.file("../design/terrain_flight/bundle"))
 
     buildTypes {
         release {

@@ -26,32 +26,54 @@ Future<void> main() async {
     const MaterialApp(
       debugShowCheckedModeBanner: false,
       title: '中国山河',
-      home: _FlightMap(),
+      home: TerrainFlightPage(),
     ),
   );
 }
 
-class _FlightMap extends StatefulWidget {
-  const _FlightMap();
+class TerrainFlightPage extends StatefulWidget {
+  const TerrainFlightPage({super.key, this.initialPlace});
+
+  /// A place or study id from the offline viewer. Null opens the national map.
+  final String? initialPlace;
 
   @override
-  State<_FlightMap> createState() => _FlightMapState();
+  State<TerrainFlightPage> createState() => _TerrainFlightPageState();
 }
 
-class _FlightMapState extends State<_FlightMap> {
+class _TerrainFlightPageState extends State<TerrainFlightPage> {
   static const viewType = 'familyatlas/terrain-flight';
   MethodChannel? _view;
   bool _handlingBack = false;
+
+  Future<void> _leaveMap() async {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      await SystemNavigator.pop();
+    }
+  }
 
   Future<void> _back() async {
     if (_handlingBack) return;
     _handlingBack = true;
     try {
       final consumed = await _view?.invokeMethod<bool>('back');
-      if (consumed != true && mounted) await SystemNavigator.pop();
+      if (consumed != true) await _leaveMap();
+    } on MissingPluginException {
+      // Back can arrive while Android is still attaching the platform view.
+      await _leaveMap();
     } finally {
       _handlingBack = false;
     }
+  }
+
+  @override
+  void dispose() {
+    _view?.setMethodCallHandler(null);
+    super.dispose();
   }
 
   @override
@@ -77,10 +99,19 @@ class _FlightMapState extends State<_FlightMap> {
                 id: params.id,
                 viewType: viewType,
                 layoutDirection: TextDirection.ltr,
+                creationParams: {
+                  'embedded': Navigator.of(context).canPop(),
+                  'place': widget.initialPlace,
+                },
+                creationParamsCodec: const StandardMessageCodec(),
                 onFocus: () => params.onFocusChanged(true),
               );
               controller.addOnPlatformViewCreatedListener((id) {
-                _view = MethodChannel('$viewType/$id');
+                if (!mounted) return;
+                _view = MethodChannel('$viewType/$id')
+                  ..setMethodCallHandler((call) async {
+                    if (call.method == 'home') await _leaveMap();
+                  });
                 params.onPlatformViewCreated(id);
               });
               unawaited(controller.create());
